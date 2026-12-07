@@ -302,9 +302,11 @@ try{ document.getElementById('fecha').textContent = new Date().toLocaleDateStrin
 /* Precio por país (detección automática por IP). El checkout sigue cobrando US$ 9,90.
    Para cambiar un valor, edita la tabla GEO_PRICES: label = precio, anchor = precio tachado. */
 var GEO_PRICES = {
-  /* valores por preço em US$: 9,90 simples / 14,90 upgrade / 19,90 completa / 47 âncora */
-  CO: { "9.90": "$39.900", "14.90": "$52.900", "19.90": "$69.900", "47": "$189.900" },
-  MX: { "9.90": "$179",    "14.90": "$299",    "19.90": "$389",    "47": "$799" }
+  /* valores = conversão exata do preço em US$ pelo câmbio de 7/dez/2026
+     (1 USD = 3.496,7 COP / 19,80 MXN, Finnhub) — igual ao que o checkout
+     mostra ao converter: 9,90 simples / 14,90 upgrade / 19,90 completa / 47 âncora */
+  CO: { "9.90": "$34.600", "14.90": "$52.100", "19.90": "$69.600", "47": "$164.300" },
+  MX: { "9.90": "$196",    "14.90": "$295",    "19.90": "$394",    "47": "$931" }
 };
 function applyGeoPrice(cc){
   var p = GEO_PRICES[cc]; if(!p) return; /* país sin precio propio: se queda en US$ */
